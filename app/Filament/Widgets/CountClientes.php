@@ -1,6 +1,7 @@
 <?php
 namespace App\Filament\Widgets;
 use App\Models\Clientes;
+use App\Models\Procesos;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 class CountClientes extends BaseWidget
@@ -8,8 +9,8 @@ class CountClientes extends BaseWidget
     protected function getStats(): array
     {
         $clientesCount = Clientes::count();
-        $clientesUpdatedCount = Clientes::where('updated_at', '>=', now()->subDays(7))->count();
-        $clientsWithoutUpdateCount = Clientes::where('updated_at', '<', now()->subDays(7))->count();
+        $clientesUpdatedCount = Procesos::where('updated_at', '>=', now()->subDays(7))->count();
+        $clientsWithoutUpdateCount = Procesos::where('updated_at', '<', now()->subDays(7))->count();
         return [
             Stat::make('Clientes', $clientesCount)
                 ->description('Total de clientes')
