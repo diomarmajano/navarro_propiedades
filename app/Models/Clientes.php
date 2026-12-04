@@ -14,7 +14,8 @@ class Clientes extends Model
         'telefono',
         'direccion',
         'documentos',
-        'regimen_matrimonial'
+        'regimen_matrimonial',
+        'subsidio'
     ];
     protected function casts(): array
     {

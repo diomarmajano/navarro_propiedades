@@ -8,6 +8,7 @@ use App\Filament\Resources\ProcesosRelationManagerResource\RelationManagers\Proc
 use App\Models\Clientes;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
@@ -70,6 +71,12 @@ class ClientesResource extends Resource
                             ->prefixIcon('heroicon-o-map-pin')
                             ->placeholder('Dirección del cliente')
                             ->maxLength(255),
+
+                        Radio::make('subsidio')
+                            ->label('¿Cliente con subsido?')
+                            ->boolean()
+                            ->inline(true)
+                            ->default(false)
                     ])
                     ->columns(1)
                     ->collapsible(),
