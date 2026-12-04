@@ -10,7 +10,7 @@ class CountClientes extends BaseWidget
     {
         $clientesCount = Clientes::count();
         $clientesUpdatedCount = Procesos::where('updated_at', '>=', now()->subDays(7))->count();
-        $clientsWithoutUpdateCount = Procesos::where('updated_at', '<', now()->subDays(7))->count();
+        //$clientsWithoutUpdateCount = Procesos::where('updated_at', '<', now()->subDays(7))->count();
         return [
             Stat::make('Clientes', $clientesCount)
                 ->description('Total de clientes')
@@ -22,11 +22,11 @@ class CountClientes extends BaseWidget
                 ->descriptionIcon('heroicon-o-arrow-path')
                 ->icon('heroicon-o-user')
                 ->color('success'),
-            Stat::make('Clientes sin Actualizar', $clientsWithoutUpdateCount)
-                ->description('Clientes sin actualizar en la última semana')
-                ->descriptionIcon('heroicon-o-clock')
-                ->icon('heroicon-o-user')
-                ->color('danger'),
+            // Stat::make('Clientes sin Actualizar', $clientsWithoutUpdateCount)
+            //     ->description('Clientes sin actualizar en la última semana')
+            //     ->descriptionIcon('heroicon-o-clock')
+            //     ->icon('heroicon-o-user')
+            //     ->color('danger'),
         ];
     }
 }
